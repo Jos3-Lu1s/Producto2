@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a57ad">
+  <title>Escanear QR · AsistQR</title>
+  <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+  <link rel="stylesheet" href="/vendor/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="min-h-screen bg-fondo text-tinta antialiased lg:pl-62">
+  <!-- Menú lateral (escritorio). -->
+  <aside class="fixed inset-y-0 left-0 hidden w-62 flex-col gap-8 border-r border-linea bg-white px-4 py-6 lg:flex">
+    <a href="/index.html" class="flex items-center gap-2.5 px-2">
+      <img src="/img/logo.svg" alt="" class="size-8 rounded-lg">
+      <span class="text-[17px] font-bold tracking-tight">AsistQR</span>
+    </a>
+    <nav class="flex flex-col gap-0.5" aria-label="Menú principal">
+      <a href="/index.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-home fa-fw" aria-hidden="true"></i></span>Inicio
+      </a>
+      <a href="/paginas/eventos.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-calendar fa-fw" aria-hidden="true"></i></span>Eventos
+      </a>
+      <a href="/paginas/escanear.html" aria-current="page" class="flex items-center gap-3 rounded-lg bg-marca-suave px-3 py-2.5 text-sm font-semibold text-marca">
+        <span class="text-xl"><i class="fa fa-camera fa-fw" aria-hidden="true"></i></span>Escanear QR
+      </a>
+      <a href="/paginas/historial.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-history fa-fw" aria-hidden="true"></i></span>Mi historial
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Barra de pestañas (móvil). -->
+  <nav class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-linea bg-white px-2 pt-2 pb-6 lg:hidden" aria-label="Menú principal">
+    <a href="/index.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-home" aria-hidden="true"></i></span>Inicio
+    </a>
+    <a href="/paginas/eventos.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-calendar" aria-hidden="true"></i></span>Eventos
+    </a>
+    <a href="/paginas/escanear.html" aria-current="page" class="flex flex-col items-center gap-1 text-[11px] font-semibold text-marca">
+      <span class="flex h-7.5 w-14 items-center justify-center rounded-full bg-marca-suave text-xl"><i class="fa fa-camera" aria-hidden="true"></i></span>Escanear
+    </a>
+    <a href="/paginas/historial.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-history" aria-hidden="true"></i></span>Historial
+    </a>
+  </nav>
+
+  <main class="px-4 pt-6 pb-28 lg:px-11 lg:py-10">
+    <header class="flex flex-col gap-1.5 px-1 lg:px-0">
+      <h1 class="text-2xl font-bold tracking-tight lg:text-[28px]">Escanear QR</h1>
+      <p class="hidden text-sm text-tenue lg:block lg:text-[15px]">Registra tu asistencia escaneando el QR del evento.</p>
+    </header>
+
+    <div class="mt-4 grid gap-4 lg:mt-7 lg:grid-cols-2 lg:items-start lg:gap-6">
+      <!-- Cámara: el video se dibuja en el canvas para leer el QR. -->
+      <section class="flex flex-col gap-3 rounded-[14px] border border-linea bg-white p-3 lg:p-4">
+        <div class="relative flex aspect-square items-center justify-center overflow-hidden rounded-[10px] bg-[oklch(0.22_0.01_260)] lg:aspect-auto lg:h-100">
+          <video id="pantalla" muted playsinline class="absolute inset-0 hidden size-full object-cover"></video>
+          <!-- Cámara apagada. -->
+          <span id="camaraApagada" class="text-[40px] text-[oklch(0.55_0.01_260)]"><i class="fa fa-stop-circle" aria-hidden="true"></i></span>
+          <!-- Visor: las cuatro esquinas sobre el video encendido. -->
+          <div id="visor" class="relative hidden size-37.5 lg:size-55" aria-hidden="true">
+            <span class="absolute top-0 left-0 size-7 rounded-tl-lg border-t-3 border-l-3 border-white lg:size-9 lg:rounded-tl-[10px]"></span>
+            <span class="absolute top-0 right-0 size-7 rounded-tr-lg border-t-3 border-r-3 border-white lg:size-9 lg:rounded-tr-[10px]"></span>
+            <span class="absolute bottom-0 left-0 size-7 rounded-bl-lg border-b-3 border-l-3 border-white lg:size-9 lg:rounded-bl-[10px]"></span>
+            <span class="absolute right-0 bottom-0 size-7 rounded-br-lg border-r-3 border-b-3 border-white lg:size-9 lg:rounded-br-[10px]"></span>
+          </div>
+        </div>
+        <canvas id="lienzo" hidden></canvas>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="encender()"
+                  class="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-marca text-sm font-semibold text-white hover:bg-marca/90">
+            <span class="text-xl"><i class="fa fa-video-camera" aria-hidden="true"></i></span>Encender cámara
+          </button>
+          <button type="button" onclick="apagar()"
+                  class="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-borde bg-white text-sm font-medium hover:bg-fondo">
+            <span class="text-xl"><i class="fa fa-stop-circle" aria-hidden="true"></i></span>Apagar
+          </button>
+        </div>
+      </section>
+
+      <!-- Datos del alumno y código del evento. -->
+      <form class="flex flex-col gap-4 rounded-[14px] border border-linea bg-white p-4 lg:p-6" onsubmit="return false">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[13px] font-medium" for="matricula">Matrícula</label>
+          <input id="matricula" class="h-11 rounded-lg border border-borde px-3 text-[15px] outline-none placeholder:text-apagado focus:border-marca focus:ring-1 focus:ring-marca" placeholder="UTP0123456">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[13px] font-medium" for="nombre">Nombre</label>
+          <input id="nombre" class="h-11 rounded-lg border border-borde px-3 text-[15px] outline-none placeholder:text-apagado focus:border-marca focus:ring-1 focus:ring-marca" placeholder="Ana López">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[13px] font-medium" for="codigo">Código del evento</label>
+          <input id="codigo" maxlength="6" class="h-11 rounded-lg border border-borde px-3 font-mono text-[17px] font-medium tracking-[0.22em] uppercase outline-none placeholder:text-apagado focus:border-marca focus:ring-1 focus:ring-marca"
+                 placeholder="K7M3QX">
+        </div>
+
+        <button type="button" onclick="registrar()"
+                class="mt-1 h-12 rounded-lg bg-marca text-[15px] font-semibold text-white hover:bg-marca/90">Registrar asistencia</button>
+
+        <div id="resp" class="empty:hidden"></div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/codigo.js"></script>
+  <script src="/bd.js"></script>
+  <script src="/vendor/jsQR.js"></script>
+  <script src="escanear.js"></script>
+</body>
+</html>

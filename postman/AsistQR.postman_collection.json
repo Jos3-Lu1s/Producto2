@@ -1,0 +1,395 @@
+{
+  "info": {
+    "name": "AsistQR",
+    "description": "API de AsistQR. Ajusta la variable `baseUrl` antes de empezar.\n\nEjecuta las peticiones en orden: Crear evento guarda `eventoId` y `token`, y Registrar asistencia usa una matrícula nueva en cada corrida. Eliminar evento va al final y borra el evento creado.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "eventoId",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "matricula",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Eventos",
+      "item": [
+        {
+          "name": "Listar eventos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve una lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/eventos"
+          }
+        },
+        {
+          "name": "Crear evento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "const evento = pm.response.json();",
+                  "pm.test('Trae id y token de 6 caracteres', () => { pm.expect(evento.id).to.be.a('number'); pm.expect(evento.token).to.have.lengthOf(6); });",
+                  "pm.collectionVariables.set('eventoId', evento.id);",
+                  "pm.collectionVariables.set('token', evento.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/eventos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Tutoría Grupal 5A\",\n  \"lugar\": \"Aula 5A\",\n  \"fecha\": \"2026-11-28T16:00:00.000Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear evento sin datos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('error datos_invalidos', () => pm.expect(pm.response.json().error).to.eql('datos_invalidos'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/eventos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lugar\": \"Aula 5A\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Modificar evento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Nombre actualizado', () => pm.expect(pm.response.json().nombre).to.eql('Tutoría Grupal 5B'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/eventos/{{eventoId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Tutoría Grupal 5B\",\n  \"lugar\": \"Aula 5B\",\n  \"fecha\": \"2026-11-28T17:00:00.000Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener QR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('QR en data URL PNG', () => pm.expect(pm.response.json().qr).to.match(/^data:image\\/png;base64,/));",
+                  "pm.test('Mismo token del evento', () => pm.expect(pm.response.json().token).to.eql(pm.collectionVariables.get('token')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/eventos/{{eventoId}}/qr"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Asistencias",
+      "item": [
+        {
+          "name": "Registrar asistencia",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('matricula', 'UTP' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "pm.test('Trae el nombre del evento', () => pm.expect(pm.response.json().evento.nombre).to.eql('Tutoría Grupal 5B'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/asistencias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"matricula\": \"{{matricula}}\",\n  \"nombre\": \"Ana López\",\n  \"latitud\": 19.0414,\n  \"longitud\": -98.2063,\n  \"escaneadaEn\": \"{{$isoTimestamp}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Asistencia duplicada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('409 Conflict', () => pm.response.to.have.status(409));",
+                  "pm.test('error ya_registrado', () => pm.expect(pm.response.json().error).to.eql('ya_registrado'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/asistencias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"matricula\": \"{{matricula}}\",\n  \"nombre\": \"Ana López\",\n  \"latitud\": null,\n  \"longitud\": null,\n  \"escaneadaEn\": \"{{$isoTimestamp}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Token inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404 Not Found', () => pm.response.to.have.status(404));",
+                  "pm.test('error token_invalido', () => pm.expect(pm.response.json().error).to.eql('token_invalido'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/asistencias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"ZZZZZZ\",\n  \"matricula\": \"UTP0000000\",\n  \"nombre\": \"Nadie\",\n  \"latitud\": null,\n  \"longitud\": null,\n  \"escaneadaEn\": \"2026-11-28T16:05:00.000Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Fecha de escaneo inválida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('error datos_invalidos', () => pm.expect(pm.response.json().error).to.eql('datos_invalidos'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/asistencias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"ZZZZZZ\",\n  \"matricula\": \"UTP0000000\",\n  \"nombre\": \"Nadie\",\n  \"latitud\": null,\n  \"longitud\": null,\n  \"escaneadaEn\": \"ayer\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vista del servidor",
+      "item": [
+        {
+          "name": "Lista de asistencia (HTML)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Es HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'));",
+                  "pm.test('Incluye al asistente', () => pm.expect(pm.response.text()).to.include(pm.collectionVariables.get('matricula')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/eventos/{{eventoId}}/lista"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Archivos de la PWA",
+      "item": [
+        {
+          "name": "Manifest",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('start_url es el splash', () => pm.expect(pm.response.json().start_url).to.eql('/splash.html'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/manifest.json"
+          }
+        },
+        {
+          "name": "Splash",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/splash.html"
+          }
+        },
+        {
+          "name": "Service Worker",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JavaScript', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('javascript'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sw.js"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eliminar evento",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/eventos/{{eventoId}}"
+      }
+    }
+  ]
+}

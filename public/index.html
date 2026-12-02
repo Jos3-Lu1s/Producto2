@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a57ad">
+  <title>AsistQR</title>
+  <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="/img/icono-192.png">
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+  <link rel="stylesheet" href="/vendor/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="min-h-screen bg-fondo text-tinta antialiased lg:pl-62">
+  <!-- Menú lateral (escritorio). -->
+  <aside class="fixed inset-y-0 left-0 hidden w-62 flex-col gap-8 border-r border-linea bg-white px-4 py-6 lg:flex">
+    <a href="/index.html" class="flex items-center gap-2.5 px-2">
+      <img src="/img/logo.svg" alt="" class="size-8 rounded-lg">
+      <span class="text-[17px] font-bold tracking-tight">AsistQR</span>
+    </a>
+    <nav class="flex flex-col gap-0.5" aria-label="Menú principal">
+      <a href="/index.html" aria-current="page" class="flex items-center gap-3 rounded-lg bg-marca-suave px-3 py-2.5 text-sm font-semibold text-marca">
+        <span class="text-xl"><i class="fa fa-home fa-fw" aria-hidden="true"></i></span>Inicio
+      </a>
+      <a href="/paginas/eventos.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-calendar fa-fw" aria-hidden="true"></i></span>Eventos
+      </a>
+      <a href="/paginas/escanear.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-camera fa-fw" aria-hidden="true"></i></span>Escanear QR
+      </a>
+      <a href="/paginas/historial.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-history fa-fw" aria-hidden="true"></i></span>Mi historial
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Barra de pestañas (móvil). -->
+  <nav class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-linea bg-white px-2 pt-2 pb-6 lg:hidden" aria-label="Menú principal">
+    <a href="/index.html" aria-current="page" class="flex flex-col items-center gap-1 text-[11px] font-semibold text-marca">
+      <span class="flex h-7.5 w-14 items-center justify-center rounded-full bg-marca-suave text-xl"><i class="fa fa-home" aria-hidden="true"></i></span>Inicio
+    </a>
+    <a href="/paginas/eventos.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-calendar" aria-hidden="true"></i></span>Eventos
+    </a>
+    <a href="/paginas/escanear.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-camera" aria-hidden="true"></i></span>Escanear
+    </a>
+    <a href="/paginas/historial.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-history" aria-hidden="true"></i></span>Historial
+    </a>
+  </nav>
+
+  <main class="max-w-5xl px-5 pt-5 pb-28 lg:p-14">
+    <!-- En móvil no hay menú lateral: el logo va arriba. -->
+    <div class="flex items-center gap-2.5 lg:hidden">
+      <img src="/img/logo.svg" alt="" class="size-7 rounded-[7px]">
+      <span class="text-base font-bold">AsistQR</span>
+    </div>
+
+    <h1 class="mt-9 text-[32px] font-bold tracking-tight lg:mt-0 lg:text-4xl">¡Hola!</h1>
+    <p class="mt-1.5 text-base text-tenue lg:text-[17px]">¿Qué quieres hacer?</p>
+
+    <!-- Se muestra solo mientras no se haya respondido el permiso. -->
+    <button type="button" id="btnNotificaciones" onclick="activarNotificaciones()" hidden
+            class="mt-6 flex w-full items-center gap-3 rounded-xl border border-marca-borde bg-white px-4 py-3.5 text-[15px] font-semibold text-marca hover:bg-marca-suave lg:mt-7 lg:w-auto lg:gap-2.5 lg:rounded-[10px] lg:px-4.5 lg:py-3">
+      <span class="text-xl"><i class="fa fa-bell" aria-hidden="true"></i></span>Activar notificaciones
+    </button>
+
+    <!-- Módulos principales de la app. -->
+    <nav class="mt-6 grid gap-3 lg:mt-8 lg:grid-cols-3 lg:gap-5" aria-label="Módulos">
+      <a href="paginas/eventos.html" class="flex items-start gap-3.5 rounded-[14px] border border-linea bg-white p-4 transition hover:border-marca-borde lg:min-h-50 lg:flex-col lg:gap-4 lg:p-6">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-marca-suave text-[22px] text-marca lg:size-11 lg:text-2xl">
+          <i class="fa fa-calendar" aria-hidden="true"></i>
+        </span>
+        <span class="flex flex-1 flex-col gap-0.5 lg:gap-1.5">
+          <span class="text-base font-semibold lg:text-lg">Eventos</span>
+          <span class="text-sm leading-snug text-tenue lg:leading-normal">Crea eventos, muestra su QR y consulta la lista de asistencia.</span>
+        </span>
+        <span class="hidden items-center gap-1.5 text-sm font-semibold text-marca lg:flex">Abrir <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+        <span class="self-center text-apagado lg:hidden"><i class="fa fa-chevron-right" aria-hidden="true"></i></span>
+      </a>
+      <a href="paginas/escanear.html" class="flex items-start gap-3.5 rounded-[14px] border border-linea bg-white p-4 transition hover:border-marca-borde lg:min-h-50 lg:flex-col lg:gap-4 lg:p-6">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-marca-suave text-[22px] text-marca lg:size-11 lg:text-2xl">
+          <i class="fa fa-camera" aria-hidden="true"></i>
+        </span>
+        <span class="flex flex-1 flex-col gap-0.5 lg:gap-1.5">
+          <span class="text-base font-semibold lg:text-lg">Escanear QR</span>
+          <span class="text-sm leading-snug text-tenue lg:leading-normal">Registra tu asistencia escaneando el QR del evento.</span>
+        </span>
+        <span class="hidden items-center gap-1.5 text-sm font-semibold text-marca lg:flex">Abrir <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+        <span class="self-center text-apagado lg:hidden"><i class="fa fa-chevron-right" aria-hidden="true"></i></span>
+      </a>
+      <a href="paginas/historial.html" class="flex items-start gap-3.5 rounded-[14px] border border-linea bg-white p-4 transition hover:border-marca-borde lg:min-h-50 lg:flex-col lg:gap-4 lg:p-6">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-marca-suave text-[22px] text-marca lg:size-11 lg:text-2xl">
+          <i class="fa fa-history" aria-hidden="true"></i>
+        </span>
+        <span class="flex flex-1 flex-col gap-0.5 lg:gap-1.5">
+          <span class="text-base font-semibold lg:text-lg">Mi historial</span>
+          <span class="text-sm leading-snug text-tenue lg:leading-normal">Consulta las asistencias guardadas en este dispositivo.</span>
+        </span>
+        <span class="hidden items-center gap-1.5 text-sm font-semibold text-marca lg:flex">Abrir <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+        <span class="self-center text-apagado lg:hidden"><i class="fa fa-chevron-right" aria-hidden="true"></i></span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="/codigo.js"></script>
+  <script src="/bd.js"></script>
+</body>
+</html>

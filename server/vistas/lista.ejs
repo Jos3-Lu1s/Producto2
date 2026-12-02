@@ -1,0 +1,95 @@
+<%# Lista de asistencia de un evento. Recibe: evento, fecha, total, conUbicacion, sincronizadas, asistencias. %>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista · <%= evento.nombre %> · AsistQR</title>
+  <link rel="stylesheet" href="/vendor/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="min-h-screen bg-fondo text-tinta antialiased print:bg-white">
+<main class="mx-auto flex max-w-240 flex-col gap-4 px-4 pt-3 pb-4 sm:gap-5 sm:px-8 sm:py-12 print:p-0">
+  <!-- En móvil el botón Imprimir va debajo, a lo ancho; en escritorio, a la derecha. -->
+  <header class="flex flex-col gap-1.5 px-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:border-b sm:border-linea sm:px-0 sm:pb-6">
+    <div class="flex flex-col gap-1.5">
+      <div class="flex items-center gap-2">
+        <img src="/img/logo.svg" alt="" class="size-5 rounded-[5px] sm:size-5.5">
+        <span class="font-mono text-[11px] font-semibold tracking-widest text-marca uppercase sm:text-xs">Lista de asistencia</span>
+      </div>
+      <h1 class="mt-1 text-2xl font-bold tracking-tight sm:mt-1.5 sm:text-[30px]"><%= evento.nombre %></h1>
+      <p class="text-sm text-tenue sm:text-[15px]"><%= evento.lugar %> · <%= fecha %></p>
+    </div>
+    <button type="button" onclick="window.print()"
+            class="mt-2.5 flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-marca text-[15px] font-semibold text-white hover:bg-marca/90 sm:mt-0 sm:h-10.5 sm:px-4.5 sm:text-sm print:hidden">
+      <span class="text-xl"><i class="fa fa-print" aria-hidden="true"></i></span>Imprimir
+    </button>
+  </header>
+
+  <section class="grid grid-cols-3 gap-2 sm:gap-3">
+    <div class="flex flex-col gap-0.5 rounded-[10px] border border-linea bg-white p-3 sm:gap-1 sm:rounded-xl sm:px-5 sm:py-4">
+      <span class="text-xs text-tenue sm:text-[13px]">Asistentes</span>
+      <span class="text-[22px] font-bold tabular-nums sm:text-[28px]"><%= total %></span>
+    </div>
+    <div class="flex flex-col gap-0.5 rounded-[10px] border border-linea bg-white p-3 sm:gap-1 sm:rounded-xl sm:px-5 sm:py-4">
+      <span class="text-xs text-tenue sm:text-[13px]">Con ubicación</span>
+      <span class="text-[22px] font-bold text-marca tabular-nums sm:text-[28px]"><%= conUbicacion %></span>
+    </div>
+    <div class="flex flex-col gap-0.5 rounded-[10px] border border-linea bg-white p-3 sm:gap-1 sm:rounded-xl sm:px-5 sm:py-4">
+      <span class="text-xs text-tenue sm:text-[13px]">Sincronizadas</span>
+      <span class="text-[22px] font-bold text-aviso tabular-nums sm:text-[28px]"><%= sincronizadas %></span>
+    </div>
+  </section>
+
+  <% if (asistencias.length === 0) { %>
+    <section class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-borde bg-white px-6 py-14 text-tenue">
+      <span class="text-[32px]"><i class="fa fa-users" aria-hidden="true"></i></span>
+      <p class="text-[15px] font-medium">Sin asistentes registrados</p>
+    </section>
+  <% } else { %>
+    <section class="overflow-hidden rounded-xl border border-linea bg-white">
+      <!-- En pantallas angostas la tabla se desplaza dentro de su tarjeta. -->
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead class="bg-fondo font-mono text-[11px] tracking-[0.08em] text-tenue uppercase">
+            <tr>
+              <th class="px-4 py-3 font-semibold sm:px-5">#</th>
+              <th class="px-4 py-3 font-semibold sm:px-5">Matrícula</th>
+              <th class="px-4 py-3 font-semibold sm:px-5">Nombre</th>
+              <th class="px-4 py-3 font-semibold whitespace-nowrap sm:px-5">Hora del escaneo</th>
+              <th class="px-4 py-3 font-semibold sm:px-5">Ubicación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% asistencias.forEach((a, i) => { %>
+              <tr class="border-t border-[oklch(0.93_0.005_85)]">
+                <td class="px-4 py-3 text-tenue tabular-nums sm:px-5"><%= i + 1 %></td>
+                <td class="px-4 py-3 font-mono text-[13px] sm:px-5"><%= a.matricula %></td>
+                <td class="px-4 py-3 font-medium whitespace-nowrap sm:px-5"><%= a.nombre %></td>
+                <td class="px-4 py-3 tabular-nums sm:px-5">
+                  <span class="flex items-center gap-2 whitespace-nowrap">
+                    <%= a.hora %>
+                    <% if (a.sincronizada) { %>
+                      <span class="rounded-full bg-aviso-suave px-2 py-0.5 text-xs font-semibold text-aviso">Sincronizada</span>
+                    <% } %>
+                  </span>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap sm:px-5">
+                  <% if (a.mapa) { %>
+                    <a href="<%= a.mapa %>" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-medium text-marca hover:underline">
+                      <span class="text-[17px]"><i class="fa fa-map-marker" aria-hidden="true"></i></span>Ver en mapa
+                    </a>
+                  <% } else { %>
+                    <span class="text-apagado">Sin ubicación</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% } %>
+</main>
+</body>
+</html>

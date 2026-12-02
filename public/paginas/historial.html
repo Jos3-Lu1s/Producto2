@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a57ad">
+  <title>Mi historial · AsistQR</title>
+  <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+  <link rel="stylesheet" href="/vendor/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="min-h-screen bg-fondo text-tinta antialiased lg:pl-62">
+  <!-- Menú lateral (escritorio). -->
+  <aside class="fixed inset-y-0 left-0 hidden w-62 flex-col gap-8 border-r border-linea bg-white px-4 py-6 lg:flex">
+    <a href="/index.html" class="flex items-center gap-2.5 px-2">
+      <img src="/img/logo.svg" alt="" class="size-8 rounded-lg">
+      <span class="text-[17px] font-bold tracking-tight">AsistQR</span>
+    </a>
+    <nav class="flex flex-col gap-0.5" aria-label="Menú principal">
+      <a href="/index.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-home fa-fw" aria-hidden="true"></i></span>Inicio
+      </a>
+      <a href="/paginas/eventos.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-calendar fa-fw" aria-hidden="true"></i></span>Eventos
+      </a>
+      <a href="/paginas/escanear.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-camera fa-fw" aria-hidden="true"></i></span>Escanear QR
+      </a>
+      <a href="/paginas/historial.html" aria-current="page" class="flex items-center gap-3 rounded-lg bg-marca-suave px-3 py-2.5 text-sm font-semibold text-marca">
+        <span class="text-xl"><i class="fa fa-history fa-fw" aria-hidden="true"></i></span>Mi historial
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Barra de pestañas (móvil). -->
+  <nav class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-linea bg-white px-2 pt-2 pb-6 lg:hidden" aria-label="Menú principal">
+    <a href="/index.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-home" aria-hidden="true"></i></span>Inicio
+    </a>
+    <a href="/paginas/eventos.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-calendar" aria-hidden="true"></i></span>Eventos
+    </a>
+    <a href="/paginas/escanear.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-camera" aria-hidden="true"></i></span>Escanear
+    </a>
+    <a href="/paginas/historial.html" aria-current="page" class="flex flex-col items-center gap-1 text-[11px] font-semibold text-marca">
+      <span class="flex h-7.5 w-14 items-center justify-center rounded-full bg-marca-suave text-xl"><i class="fa fa-history" aria-hidden="true"></i></span>Historial
+    </a>
+  </nav>
+
+  <main class="px-4 pt-6 pb-28 lg:px-11 lg:py-10">
+    <header class="flex flex-col gap-1.5 px-1 lg:px-0">
+      <h1 class="text-2xl font-bold tracking-tight lg:text-[28px]">Mi historial</h1>
+      <p class="text-sm text-tenue lg:text-[15px]">Asistencias guardadas en este dispositivo.</p>
+    </header>
+
+    <!-- Tarjetas generadas con JavaScript a partir de IndexedDB. -->
+    <div id="lista" class="mt-4 grid gap-2.5 lg:mt-7 lg:grid-cols-2 lg:gap-3"></div>
+  </main>
+
+  <script src="/codigo.js"></script>
+  <script src="/bd.js"></script>
+  <script src="historial.js"></script>
+</body>
+</html>

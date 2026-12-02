@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a57ad">
+  <title>Eventos · AsistQR</title>
+  <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+  <link rel="stylesheet" href="/vendor/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="min-h-screen bg-fondo text-tinta antialiased lg:pl-62">
+  <!-- Menú lateral (escritorio). -->
+  <aside class="fixed inset-y-0 left-0 hidden w-62 flex-col gap-8 border-r border-linea bg-white px-4 py-6 lg:flex">
+    <a href="/index.html" class="flex items-center gap-2.5 px-2">
+      <img src="/img/logo.svg" alt="" class="size-8 rounded-lg">
+      <span class="text-[17px] font-bold tracking-tight">AsistQR</span>
+    </a>
+    <nav class="flex flex-col gap-0.5" aria-label="Menú principal">
+      <a href="/index.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-home fa-fw" aria-hidden="true"></i></span>Inicio
+      </a>
+      <a href="/paginas/eventos.html" aria-current="page" class="flex items-center gap-3 rounded-lg bg-marca-suave px-3 py-2.5 text-sm font-semibold text-marca">
+        <span class="text-xl"><i class="fa fa-calendar fa-fw" aria-hidden="true"></i></span>Eventos
+      </a>
+      <a href="/paginas/escanear.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-camera fa-fw" aria-hidden="true"></i></span>Escanear QR
+      </a>
+      <a href="/paginas/historial.html" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-tenue hover:bg-fondo hover:text-tinta">
+        <span class="text-xl"><i class="fa fa-history fa-fw" aria-hidden="true"></i></span>Mi historial
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Barra de pestañas (móvil). -->
+  <nav class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-linea bg-white px-2 pt-2 pb-6 lg:hidden" aria-label="Menú principal">
+    <a href="/index.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-home" aria-hidden="true"></i></span>Inicio
+    </a>
+    <a href="/paginas/eventos.html" aria-current="page" class="flex flex-col items-center gap-1 text-[11px] font-semibold text-marca">
+      <span class="flex h-7.5 w-14 items-center justify-center rounded-full bg-marca-suave text-xl"><i class="fa fa-calendar" aria-hidden="true"></i></span>Eventos
+    </a>
+    <a href="/paginas/escanear.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-camera" aria-hidden="true"></i></span>Escanear
+    </a>
+    <a href="/paginas/historial.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-tenue">
+      <span class="flex h-7.5 w-14 items-center justify-center text-xl"><i class="fa fa-history" aria-hidden="true"></i></span>Historial
+    </a>
+  </nav>
+
+  <main class="px-4 pt-6 pb-28 lg:px-11 lg:py-10">
+    <header class="flex flex-col gap-1.5 px-1 lg:px-0">
+      <h1 class="text-2xl font-bold tracking-tight lg:text-[28px]">Eventos</h1>
+      <p class="hidden text-sm text-tenue lg:block lg:text-[15px]">Crea eventos, muestra su QR y consulta la lista de asistencia.</p>
+    </header>
+
+    <div class="mt-4 grid gap-4 lg:mt-7 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-6">
+      <!-- Formulario para crear o modificar un evento. -->
+      <form id="formulario" class="flex flex-col gap-3 rounded-[14px] border border-linea bg-white p-4 lg:gap-4 lg:rounded-xl lg:p-6" onsubmit="return false">
+        <h2 id="tituloForm" class="flex items-center gap-2 text-base font-semibold">Nuevo evento</h2>
+        <input type="hidden" id="id">
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[13px] font-medium" for="nombre">Nombre</label>
+          <input id="nombre" class="h-11 rounded-lg border border-borde px-3 text-[15px] outline-none placeholder:text-apagado focus:border-marca focus:ring-1 focus:ring-marca lg:h-10 lg:text-sm" placeholder="Tutoría Grupal 5A">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[13px] font-medium" for="lugar">Lugar</label>
+          <input id="lugar" class="h-11 rounded-lg border border-borde px-3 text-[15px] outline-none placeholder:text-apagado focus:border-marca focus:ring-1 focus:ring-marca lg:h-10 lg:text-sm" placeholder="Aula 5A">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[13px] font-medium" for="fecha">Fecha y hora</label>
+          <input id="fecha" type="datetime-local" class="h-11 rounded-lg border border-borde px-3 text-[15px] outline-none focus:border-marca focus:ring-1 focus:ring-marca lg:h-10 lg:text-sm">
+        </div>
+
+        <!-- En móvil van lado a lado (Cancelar | Guardar); en escritorio, Guardar arriba. -->
+        <div class="mt-1 flex gap-2 lg:flex-col">
+          <button type="button" onclick="guardar()"
+                  class="order-last h-11.5 flex-1 rounded-lg bg-marca text-[15px] font-semibold text-white hover:bg-marca/90 lg:order-none lg:h-10.5 lg:flex-none lg:text-sm">Guardar</button>
+          <button type="button" onclick="limpiar()"
+                  class="h-11.5 flex-1 rounded-lg border border-borde bg-white text-[15px] font-medium hover:bg-fondo lg:h-10.5 lg:flex-none lg:text-sm">Cancelar</button>
+        </div>
+
+        <p id="mensaje" class="text-[13px] font-medium empty:hidden"></p>
+      </form>
+
+      <!-- Tarjetas generadas con JavaScript. -->
+      <section class="flex flex-col gap-3">
+        <p id="aviso" class="text-sm text-tenue empty:hidden"></p>
+        <div id="lista" class="flex flex-col gap-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/codigo.js"></script>
+  <script src="/bd.js"></script>
+  <script src="eventos.js"></script>
+</body>
+</html>

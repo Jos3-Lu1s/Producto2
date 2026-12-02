@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a57ad">
+  <title>AsistQR</title>
+  <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="/img/icono-192.png">
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<!-- Pantalla de arranque: muestra la identidad de la app y a los 3 s abre index.html. -->
+<body class="flex min-h-screen flex-col items-center justify-center bg-marca p-6 text-center text-white antialiased">
+  <img src="/img/logo.svg" alt="" width="120" height="120"
+       class="size-28 rounded-[28%] shadow-[0_0_0_1px_rgb(255_255_255/0.25),0_24px_48px_-16px_rgb(0_0_0/0.35)] sm:size-30 motion-safe:animate-entrada">
+  <h1 class="mt-6 text-4xl font-bold tracking-tight sm:mt-7 sm:text-[40px] motion-safe:animate-entrada motion-safe:[animation-delay:150ms]">
+    AsistQR
+  </h1>
+  <p class="mt-2 text-[17px] text-white/88 sm:text-lg motion-safe:animate-entrada motion-safe:[animation-delay:300ms]">
+    Tu asistencia en un escaneo
+  </p>
+  <p class="mt-11 font-mono text-[13px] font-medium tracking-[0.08em] text-white/80 sm:mt-12 motion-safe:animate-pulse">Cargando...</p>
+
+  <script>
+    // replace() evita que el splash quede en el historial del navegador.
+    setTimeout(() => {
+      window.location.replace("index.html");
+    }, 3000);
+  </script>
+</body>
+</html>

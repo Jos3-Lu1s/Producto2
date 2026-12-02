@@ -1,0 +1,89 @@
+/* Hoja de estilos de todo el proyecto. Se compila a public/css/estilos.css con `npm run build:css`. */
+@import "tailwindcss";
+
+/* Archivos donde Tailwind busca las clases usadas. */
+@source "../vistas";
+@source "../../public/**/*.{html,js}";
+/* Las librerías de terceros no usan clases de Tailwind. */
+@source not "../../public/vendor";
+
+/* Fuentes locales (copiadas de @fontsource) para que funcionen sin conexión. */
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/vendor/fuentes/public-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/vendor/fuentes/public-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/vendor/fuentes/public-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/vendor/fuentes/public-sans-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/vendor/fuentes/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/vendor/fuentes/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+
+@theme {
+  /* Colores de la identidad visual (clases bg-marca, text-tenue, border-linea…). */
+  --color-marca: oklch(0.47 0.15 258); /* #1a57ad */
+  --color-marca-suave: oklch(0.95 0.025 258); /* fondo de ícono e ítem activo del menú */
+  --color-marca-borde: oklch(0.85 0.04 258);
+  --color-fondo: oklch(0.975 0.004 85);
+  --color-tinta: oklch(0.24 0.02 260); /* texto principal */
+  --color-tenue: oklch(0.47 0.015 260); /* texto secundario */
+  --color-apagado: oklch(0.62 0.01 260); /* placeholder y textos inactivos */
+  --color-linea: oklch(0.91 0.006 85); /* borde de tarjetas */
+  --color-borde: oklch(0.85 0.008 85); /* borde de campos y botones secundarios */
+  --color-exito: oklch(0.36 0.09 155);
+  --color-exito-suave: oklch(0.95 0.045 155);
+  --color-aviso: oklch(0.42 0.09 65);
+  --color-aviso-suave: oklch(0.95 0.06 85);
+  --color-error: oklch(0.47 0.16 27);
+  --color-error-suave: oklch(0.95 0.03 25);
+  --color-error-borde: oklch(0.85 0.06 25);
+
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Animación de entrada del splash (clase animate-entrada): aparece subiendo y creciendo un poco. */
+  --animate-entrada: entrada 0.7s ease-out both;
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
